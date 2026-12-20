@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lične finansije</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1>Lične finansije</h1>
+          <p class="subtitle">Praćenje prihoda i rashoda na dnevnom, mesečnom i godišnjem nivou</p>
+        </div>
+      </header>
+
+      <nav class="period-tabs" aria-label="Pregled perioda">
+        <button type="button" class="tab is-active" data-view="day">Dan</button>
+        <button type="button" class="tab" data-view="month">Mesec</button>
+        <button type="button" class="tab" data-view="year">Godina</button>
+      </nav>
+
+      <div class="period-nav">
+        <button type="button" id="prev-period" class="nav-btn" aria-label="Prethodni period">‹</button>
+        <h2 id="period-label">Danas</h2>
+        <button type="button" id="next-period" class="nav-btn" aria-label="Sledeći period">›</button>
+      </div>
+
+      <section class="summary" aria-label="Zbir za izabrani period">
+        <article class="stat income">
+          <span>Prihodi</span>
+          <strong id="sum-income">0,00 RSD</strong>
+        </article>
+        <article class="stat expense">
+          <span>Rashodi</span>
+          <strong id="sum-expense">0,00 RSD</strong>
+        </article>
+        <article class="stat balance">
+          <span>Saldo</span>
+          <strong id="sum-balance">0,00 RSD</strong>
+        </article>
+      </section>
+
+      <section class="card form-card">
+        <h3 id="form-title">Nova transakcija</h3>
+        <form id="transaction-form" novalidate>
+          <input type="hidden" id="transaction-id" />
+          <div class="form-grid">
+            <label>
+              Tip
+              <select id="type" required>
+                <option value="expense">Rashod</option>
+                <option value="income">Prihod</option>
+              </select>
+            </label>
+            <label>
+              Iznos (RSD)
+              <input id="amount" type="text" inputmode="decimal" placeholder="npr. 1.250,50" required />
+            </label>
+            <label>
+              Kategorija
+              <select id="category" required></select>
+            </label>
+            <label>
+              Datum
+              <input id="date" type="date" required />
+            </label>
+            <label class="full">
+              Opis
+              <input id="description" type="text" maxlength="80" placeholder="Kratak opis (opciono)" />
+            </label>
+          </div>
+          <p id="form-error" class="form-error" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="submit-btn">Dodaj</button>
+            <button type="button" class="btn ghost" id="cancel-edit" hidden>Otkaži izmenu</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="view-root" aria-live="polite"></section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
